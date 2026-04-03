@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { siteConfig } from "@/data/site";
@@ -8,11 +9,19 @@ export default function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h3 className="text-xl font-bold text-white">
-              <span className="text-red-500">Aarivu</span> Studio
-            </h3>
+            <Link href="/" className="inline-flex items-center" aria-label="Aarivu Studio Home">
+              <Image
+                src="/aarivustudio-logo.png"
+                alt="Aarivu Studio logo"
+                width={180}
+                height={52}
+                className="h-auto w-[170px]"
+              />
+            </Link>
+
             <p className="mt-4 text-sm leading-7 text-zinc-400">
-              Professional websites, apps, SaaS products, and digital marketing solutions.
+              Professional websites, apps, SaaS products, branding, and digital
+              marketing solutions for modern businesses in Puducherry and beyond.
             </p>
           </div>
 

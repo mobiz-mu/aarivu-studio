@@ -21,12 +21,15 @@ export const metadata: Metadata = {
   keywords: [
     "web design Puducherry",
     "web development Puducherry",
+    "app development Puducherry",
     "digital marketing Puducherry",
-    "app development India",
-    "SaaS app development",
-    "graphic design studio",
+    "graphic design Puducherry",
+    "SaaS app development India",
     "Aarivu Studio",
   ],
+  authors: [{ name: "Aarivu Studio" }],
+  creator: "Aarivu Studio",
+  publisher: "Aarivu Studio",
   alternates: {
     canonical: "/",
   },
@@ -37,15 +40,44 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/aarivustudio-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Aarivu Studio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
+    images: ["/aarivustudio-logo.png"],
   },
   icons: {
     icon: "/favicon.ico",
   },
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Aarivu Studio",
+  image: `${siteConfig.url}/aarivustudio-logo.png`,
+  url: siteConfig.url,
+  telephone: siteConfig.phone,
+  email: siteConfig.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "White Town 605001",
+    addressLocality: "Puducherry",
+    postalCode: "605001",
+    addressCountry: "IN",
+  },
+  areaServed: ["Puducherry", "Chennai", "Tamil Nadu", "India"],
+  sameAs: [],
+  description: siteConfig.description,
 };
 
 export default function RootLayout({
@@ -65,6 +97,11 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
       </body>
     </html>
   );
