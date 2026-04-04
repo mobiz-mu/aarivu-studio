@@ -20,10 +20,103 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(circle at top, rgba(185, 28, 28, 0.16), transparent 28%),
-    linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
-  color: var(--foreground);
+  background: #ffffff;
+  color: #18181b;
+}
+
+/* Global container rhythm */
+.section-shell {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+}
+
+/* Tighter premium spacing between homepage sections */
+.home-section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  .home-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-section {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Generic premium section spacing */
+.section-spacing {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-spacing {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-spacing {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Better section anchoring below sticky header */
+[id] {
+  scroll-margin-top: 7rem;
+}
+
+@media (max-width: 1023px) {
+  [id] {
+    scroll-margin-top: 6.25rem;
+  }
+}
+
+/* Safer mobile layout for Android / iPhone */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Optional premium section reveal helpers */
+.premium-section {
+  position: relative;
+  isolation: isolate;
 }
 
 a,
@@ -66,4 +159,142 @@ select {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes heroGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(127, 29, 29, 0);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(127, 29, 29, 0.1);
+  }
+}
+
+@keyframes codeScroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-25%);
+  }
+}
+
+.hero-float {
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+.hero-glow {
+  animation: heroGlow 4.8s ease-in-out infinite;
+}
+
+.code-scroll {
+  animation: codeScroll 20s linear infinite;
+  will-change: transform;
+}
+
+@keyframes factsFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.98;
+  }
+}
+
+.facts-card {
+  animation: factsFloat 6s ease-in-out infinite;
+}
+
+@keyframes testimonialsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonials-marquee {
+  animation: testimonialsMarquee 34s linear infinite;
+  will-change: transform;
+}
+
+.testimonials-marquee:hover {
+  animation-play-state: paused;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 120, 0.45) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.45);
+  border-radius: 999px;
+}
+
+@keyframes footerHeartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.14);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.16);
+    opacity: 0.96;
+  }
+}
+
+.footer-heart {
+  animation: footerHeartBeat 1.6s ease-in-out infinite;
+}
+
+@keyframes whatsappBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-3px);
+  }
+}
+
+.whatsapp-float {
+  animation: whatsappBounce 1.9s ease-in-out infinite;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -84,19 +85,31 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-neutral-950 text-white antialiased`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <body
+        className={`${inter.className} min-h-screen bg-white text-zinc-950 antialiased`}
+      >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-black"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:shadow-lg"
         >
           Skip to content
         </a>
 
-        <AnnouncementBar />
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <div className="relative flex min-h-screen flex-col bg-white">
+          <AnnouncementBar />
+          <Header />
+
+          <main
+            id="main-content"
+            className="flex-1 overflow-x-hidden"
+          >
+            {children}
+          </main>
+
+          <Footer />
+          <WhatsAppFloat />
+        </div>
 
         <script
           type="application/ld+json"

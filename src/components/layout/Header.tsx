@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -71,8 +71,7 @@ export default function Header() {
                 width={132}
                 height={48}
                 priority
-                className="h-auto w-[72px] sm:w-[80px] lg:w-[96px]"
-              />
+                className="h-auto w-[72px] sm:w-[80px] lg:w-[96px]" loading="eager" />
             </div>
           </Link>
 

@@ -1,63 +1,127 @@
+﻿import Image from "next/image";
 import Link from "next/link";
+import { Quicksand } from "next/font/google";
+import { ArrowRight } from "lucide-react";
 import Container from "@/components/ui/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
+
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 const posts = [
   {
-    title: "Why a Professional Website Still Matters in 2026",
+    title: "Why Every Business in Puducherry Needs a Professional Website",
     excerpt:
-      "A premium website builds trust, improves discoverability, and gives your business a stronger first impression.",
+      "A professional website helps businesses in Puducherry build trust, improve search visibility, and create a stronger first impression for local and online customers.",
+    image: "/blog/blog-01.jpg",
+    href: "/blog/why-every-business-in-puducherry-needs-a-professional-website",
+    category: "Web Design",
   },
   {
-    title: "How Digital Marketing Supports Local Growth",
+    title: "How Digital Marketing Helps Local Businesses Grow in Chennai",
     excerpt:
-      "From SEO to campaigns and content, digital marketing helps local brands reach the right audience more consistently.",
+      "SEO, social media, paid campaigns, and digital strategy help Chennai businesses increase reach, attract the right audience, and generate stronger leads online.",
+    image: "/blog/blog-02.jpg",
+    href: "/blog/how-digital-marketing-helps-local-businesses-grow-in-chennai",
+    category: "Digital Marketing",
   },
   {
-    title: "What Makes a Website Feel Premium and Trustworthy",
+    title: "What Makes a Website Look Premium and Trustworthy",
     excerpt:
-      "Strong typography, spacing, responsiveness, clarity, and speed all work together to shape user perception.",
+      "Design quality, strong structure, responsive layouts, fast loading, and clear messaging all contribute to a website that feels premium and builds customer confidence.",
+    image: "/blog/blog-03.jpg",
+    href: "/blog/what-makes-a-website-look-premium-and-trustworthy",
+    category: "Website Strategy",
   },
 ];
 
 export default function BlogPreviewSection() {
   return (
-    <section className="section-shell">
-      <Container className="py-20 sm:py-24">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            eyebrow="Blog"
-            title="Useful content that supports SEO, authority, and lead generation."
-            description="The blog section helps your brand rank for service and location-based search terms over time."
-          />
+    <section className="relative overflow-hidden bg-white py-20 sm:py-24" aria-labelledby="blog-heading">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(127,29,29,0.05),transparent_24%),linear-gradient(180deg,#ffffff_0%,#fafafa_100%)]" />
 
-          <Link
-            href="/blog"
-            className="inline-flex text-sm font-semibold text-red-400 hover:text-red-300"
+      <Container className="relative">
+        <div className="mx-auto max-w-4xl text-center">
+          <p
+            className={`${quicksand.className} text-xs font-semibold uppercase tracking-[0.28em] text-red-700`}
           >
-            View all articles
-          </Link>
+            Blog
+          </p>
+
+          <h2
+            id="blog-heading"
+            className={`${quicksand.className} mt-4 text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl lg:text-6xl`}
+          >
+            Insights that build trust, authority, and SEO growth
+          </h2>
+
+          <p
+            className={`${quicksand.className} mx-auto mt-4 max-w-3xl text-base font-medium leading-8 text-zinc-600 sm:text-lg`}
+          >
+            Explore premium articles on web design, digital marketing, SEO, and
+            brand presentation for businesses in Puducherry and Chennai.
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {posts.map((post) => (
-            <article key={post.title} className="glass-card rounded-[28px] p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-red-400">
-                Insights
-              </p>
-              <h3 className="mt-4 text-2xl font-bold leading-tight text-white">
-                {post.title}
-              </h3>
-              <p className="mt-4 text-sm leading-7 text-zinc-400">{post.excerpt}</p>
-
-              <Link
-                href="/blog"
-                className="mt-6 inline-flex text-sm font-semibold text-red-400 hover:text-red-300"
-              >
-                Read article
+        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {posts.map((post, index) => (
+            <article
+              key={post.title}
+              className="group overflow-hidden rounded-[30px] border border-black/6 bg-white shadow-[0_18px_50px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,0.10)]"
+              style={{ transitionDelay: `${index * 80}ms` }}
+            >
+              <Link href={post.href} aria-label={post.title} className="block">
+                <div className="relative aspect-square overflow-hidden bg-zinc-100">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  />
+                </div>
               </Link>
+
+              <div className="p-6 sm:p-7">
+                <p
+                  className={`${quicksand.className} text-xs font-semibold uppercase tracking-[0.24em] text-red-700`}
+                >
+                  {post.category}
+                </p>
+
+                <h3
+                  className={`${quicksand.className} mt-4 text-2xl font-bold leading-tight text-zinc-950`}
+                >
+                  <Link href={post.href} className="transition hover:text-red-700">
+                    {post.title}
+                  </Link>
+                </h3>
+
+                <p className="mt-4 text-sm leading-7 text-zinc-600">
+                  {post.excerpt}
+                </p>
+
+                <Link
+                  href={post.href}
+                  className={`${quicksand.className} mt-6 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition duration-300 hover:translate-x-1 hover:text-red-700`}
+                >
+                  Read article
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/blog"
+            className={`${quicksand.className} inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#6f0910] to-[#8f0c15] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_32px_rgba(111,9,16,0.20)] transition duration-300 hover:-translate-y-[1px] hover:from-[#5c070d] hover:to-[#7b0a12]`}
+          >
+            View All Articles
+          </Link>
         </div>
       </Container>
     </section>

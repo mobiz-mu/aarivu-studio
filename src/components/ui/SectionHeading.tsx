@@ -1,4 +1,4 @@
-export default function SectionHeading({
+﻿export default function SectionHeading({
   eyebrow,
   title,
   description,

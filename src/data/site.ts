@@ -1,4 +1,4 @@
-export const siteConfig = {
+﻿export const siteConfig = {
   name: "Aarivu Studio",
   url: "https://aarivustudio.in",
   title: "Aarivu Studio | Web Design, App Development & Digital Marketing in Puducherry",
